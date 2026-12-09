@@ -27,6 +27,10 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(UPLOAD_ROOT));
 
+
+app.get("/", async (req, res)=>{
+    return res.json({message: "welcome to oderas ecommerce website"})
+})
 app.get('/api/health', async (req, res) => {
   let database = 'connected';
   try {
