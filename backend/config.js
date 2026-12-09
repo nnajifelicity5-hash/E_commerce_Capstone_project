@@ -13,6 +13,7 @@ const config = {
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || 'mini_ecommerce',
+    ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: false } : undefined,
   },
   jwt: {
     secret: process.env.JWT_SECRET || 'dev_capstone_jwt_secret_change_in_production',
@@ -30,6 +31,7 @@ const pool = mysql.createPool({
   user: config.db.user,
   password: config.db.password,
   database: config.db.database,
+  ssl: config.db.ssl,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,

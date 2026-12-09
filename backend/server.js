@@ -1,8 +1,8 @@
-const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const { config, testConnection } = require('./config');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
+const { UPLOAD_ROOT } = require('./middleware/upload');
 
 const authRoutes = require('./routes/authRoutes');
 const categoryRoutes = require('./routes/categoryRoutes');
@@ -14,7 +14,7 @@ const app = express();
 
 const allowedOrigins = config.clientUrl
   .split(',')
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 app.use(
@@ -25,7 +25,7 @@ app.use(
 );
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads', express.static(UPLOAD_ROOT));
 
 app.get('/api/health', async (req, res) => {
   let database = 'connected';

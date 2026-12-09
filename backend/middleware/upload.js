@@ -1,9 +1,13 @@
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const multer = require('multer');
 const { AppError } = require('./errorHandler');
 
-const UPLOAD_DIR = path.join(__dirname, '..', 'uploads', 'products');
+const UPLOAD_ROOT = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'uploads')
+  : path.join(__dirname, '..', 'uploads');
+const UPLOAD_DIR = path.join(UPLOAD_ROOT, 'products');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const ALLOWED_MIME_TYPES = new Set([
@@ -44,5 +48,6 @@ const uploadProductImage = multer({
 
 module.exports = {
   uploadProductImage,
+  UPLOAD_ROOT,
   UPLOAD_DIR,
 };
